@@ -655,4 +655,3 @@ def test_logging_configuration():
     assert app.logger.isEnabledFor(
         app.logging.INFO
     )
-    
