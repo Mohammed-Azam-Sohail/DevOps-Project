@@ -103,6 +103,6 @@ jobs:
       - name: Run Trivy Image Scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image: devops-task-board:${{ github.sha }}
+          image-ref: devops-task-board:${{ github.sha }}
           severity: HIGH,CRITICAL
           exit-code: 1
