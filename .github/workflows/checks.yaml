@@ -101,5 +101,8 @@ jobs:
           docker build -t devops-task-board:${{ github.sha }} .
 
       - name: Run Trivy Image Scan
-        run: |
-          trivy image --severity HIGH,CRITICAL --exit-code 1 devops-task-board:${{ github.sha }}
+        uses: aquasecurity/trivy-action@v0.28.0
+        with:
+          image: devops-task-board:${{ github.sha }}
+          severity: HIGH,CRITICAL
+          exit-code: 1
