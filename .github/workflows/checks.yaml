@@ -28,6 +28,7 @@ jobs:
       - name: Run linter
         run: |
           flake8 .
+          
   unit-test-check:
     runs-on: ubuntu-latest
 
@@ -48,3 +49,16 @@ jobs:
       - name: Run unit tests
         run: |
           python -m pytest -v
+
+  sast-semgrep-check:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Semgrep
+        run: |
+          semgrep scan --config=auto --error devops-task-board/ Dockerfile
