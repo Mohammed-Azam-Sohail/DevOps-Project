@@ -8,6 +8,7 @@ on:
     types: [opened, synchronize, reopened]
 
 jobs:
+  # Lint
   python-linting-check:
     runs-on: ubuntu-latest
 
@@ -29,6 +30,7 @@ jobs:
         run: |
           flake8 .
 
+  # unit tests
   unit-test-check:
     runs-on: ubuntu-latest
 
@@ -50,6 +52,7 @@ jobs:
         run: |
           python -m pytest -v
 
+  # SAST (Static Application Security Testing) using Semgrep
   sast-semgrep-check:
     runs-on: ubuntu-latest
     container:
@@ -63,6 +66,7 @@ jobs:
         run: |
           semgrep scan --config=auto --error devops-task-board/ Dockerfile
 
+  # Secret scanning using Gitleaks
   gitleaks-check:
     runs-on: ubuntu-latest
     container:
@@ -78,3 +82,21 @@ jobs:
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           gitleaks detect --source=. --verbose
+
+  # Container image scanning using Trivy
+  trivy-image-scan:
+    runs-on: ubuntu-latest
+    container:
+      image: aquasec/trivy:latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build -t devops-task-board:${{ github.sha }} .
+
+      - name: Run Trivy Image Scan
+        run: |
+          trivy image --severity HIGH,CRITICAL --exit-code 1 devops-task-board:${{ github.sha }}
