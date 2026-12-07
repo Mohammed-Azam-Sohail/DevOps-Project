@@ -86,8 +86,11 @@ jobs:
   # Container image scanning using Trivy
   trivy-image-scan:
     runs-on: ubuntu-latest
-    container:
-      image: aquasec/trivy:latest
+    needs: 
+      - python-linting-check
+      - unit-test-check
+      - sast-semgrep-check
+      - gitleaks-check
 
     steps:
       - name: Checkout code
