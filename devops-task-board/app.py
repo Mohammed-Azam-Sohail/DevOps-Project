@@ -16,6 +16,7 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger('devops-task-board')
+logger.setLevel(logging.INFO)
 
 ROOT = Path(__file__).resolve().parent
 
@@ -224,4 +225,3 @@ if __name__ == '__main__':
         pass
     finally:
         server.server_close()
-
