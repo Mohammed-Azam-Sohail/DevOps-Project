@@ -96,13 +96,50 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Build Docker image
-        run: |
-          docker build -t devops-task-board:${{ github.sha }} .
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
 
+      - name: Build Docker image
+        id: build-image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: Dockerfile
+          push: false           
+          tags: devops-task-board:${{ github.sha }} 
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          
+      # Run Trivy Image Scan 
       - name: Run Trivy Image Scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: devops-task-board:${{ github.sha }}
           severity: HIGH,CRITICAL
           exit-code: 1
+          
+      # Start container from built image for API Integration Tests
+      - name: Start container from built image
+        run: |
+          docker run -d --name devops-task-board -p 8080:8080 devops-task-board:${{ github.sha }}
+
+      # Run API Integration Tests using curl to check health, readiness, and task listing endpoints
+      - name: Run API Integration Tests
+        run: |
+          set -e
+
+          URL="http://localhost:8080"
+
+          echo "Testing healthcheck..."
+          until curl -fsS "$URL/healthcheck" > /dev/null; do
+            sleep 2
+          done
+
+          echo "Testing readiness..."
+          curl -fsS "$URL/readyz"
+
+          echo "Testing task listing..."
+          curl -fsS "$URL/api/tasks"
+
+          echo "All API integration tests passed!"
