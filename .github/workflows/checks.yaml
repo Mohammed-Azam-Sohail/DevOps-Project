@@ -139,8 +139,13 @@ jobs:
               break
             fi
             [ "$i" -lt 10 ] || exit 1
-            sleep 2
+            sleep 5
           done
+
+          if [ "$STATUS" != "200" ]; then
+            echo "Healthcheck failed after 10 attempts."
+            exit 1
+          fi
 
           echo "2. Testing readiness..."
           STATUS=$(curl -sS -o /dev/null -w "%{http_code}" "$URL/readyz")
