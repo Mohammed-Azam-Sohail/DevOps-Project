@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: devops-task-board-service
+  namespace: devops-task-board
+  labels:
+    app: devops-task-board
+spec:
+  selector:
+    app: devops-task-board
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+
