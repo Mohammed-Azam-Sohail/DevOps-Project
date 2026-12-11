@@ -4,10 +4,16 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - '**.md'
+      - k8s/deployment.yaml
+permissions:
+  contents: write
+  pull-requests: write
 
 jobs:
   # Build Production Image, tag it uniquely and push to DockerHub
-  build-production-image:
+  build-production-image-and-push-update-gitops:
     runs-on: ubuntu-latest
 
     steps:
@@ -29,3 +35,17 @@ jobs:
           context: .
           push: true
           tags: azam92/devops-task-board:${{ github.sha }}
+
+      - name: Set image tag output
+        id: set-image-tag
+        run: |
+          sed -i "s|image: azam92/devops-task-board:.*|image: azam92/devops-task-board:${GITHUB_SHA}|" k8s/deployment.yaml
+
+      - name: Create Pull Request to GitOps repository
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: "Update deployment image to ${{ github.sha }}"
+          title: "Update deployment image to ${{ github.sha }}"
+          body: "This pull request updates the deployment image to ${{ github.sha }}."
+          base: main
+          branch: update-deployment-image-${{ github.sha }}
