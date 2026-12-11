@@ -48,4 +48,5 @@ jobs:
           title: "Update deployment image to ${{ github.sha }}"
           body: "This pull request updates the deployment image to ${{ github.sha }}."
           base: main
-          branch: update-deployment-image-${{ github.sha }}
+          branch: update-deployment-image-${{ github.sha }}          
+          delete-branch: true
