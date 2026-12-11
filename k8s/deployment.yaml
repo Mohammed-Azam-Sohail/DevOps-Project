@@ -26,7 +26,7 @@ spec:
     spec:
       containers:
       - name: devops-task-board-container
-        image: azam92/devops-task-board:${GITHUB_SHA}
+        image: azam92/devops-task-board:105c03d1536454a7cc198af6b57b24e19185e67c
         ports:
         - containerPort: 8080
         
