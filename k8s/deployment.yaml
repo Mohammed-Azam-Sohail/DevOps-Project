@@ -26,7 +26,7 @@ spec:
     spec:
       containers:
       - name: devops-task-board-container
-        image: azam92/devops-task-board:589b9093ae6dca9f5aadfd7dee67feadab44d8f7
+        image: azam92/devops-task-board:939bb765755d2ec215556524039265288306b64f
         ports:
         - containerPort: 8080
         
