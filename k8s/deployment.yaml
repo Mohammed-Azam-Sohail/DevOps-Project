@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: task-board-deployment
+  name: devops-task-board-deployment
   namespace: devops-task-board
   labels:
     app: devops-task-board
@@ -25,8 +25,8 @@ spec:
 
     spec:
       containers:
-      - name: task-board-container
-        image: azam92/devops-task-board:ffc79beea2a52f10623a9d90eb2d3c11c74dacfb
+      - name: devops-task-board-container
+        image: azam92/devops-task-board:${GITHUB_SHA}
         ports:
         - containerPort: 8080
         
