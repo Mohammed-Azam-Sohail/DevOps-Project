@@ -25,9 +25,17 @@ spec:
 
     spec:
       serviceAccountName: devops-task-board-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000      
       containers:
       - name: devops-task-board-container
         image: azam92/devops-task-board:${GITHUB_SHA}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
         ports:
         - containerPort: 8080
         
