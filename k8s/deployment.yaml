@@ -24,6 +24,7 @@ spec:
         app: devops-task-board
 
     spec:
+      serviceAccountName: devops-task-board-sa
       containers:
       - name: devops-task-board-container
         image: azam92/devops-task-board:${GITHUB_SHA}
