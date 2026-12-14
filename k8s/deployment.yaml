@@ -24,9 +24,18 @@ spec:
         app: devops-task-board
 
     spec:
+      serviceAccountName: devops-task-board-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000      
       containers:
       - name: devops-task-board-container
         image: azam92/devops-task-board:a2e901afecad5662e6eb04694e039d55994795e3
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
         ports:
         - containerPort: 8080
         
