@@ -38,6 +38,13 @@ spec:
               - ALL
         ports:
         - containerPort: 8080
+        env:
+          - name: PORT
+            valueFrom:
+              configMapKeyRef:
+                name: devops-task-board-config
+                key: PORT
+        
         
         resources:
           requests:

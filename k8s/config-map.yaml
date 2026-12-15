@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: devops-task-board-config
+  namespace: devops-task-board
+data:
+  PORT: "8080"
