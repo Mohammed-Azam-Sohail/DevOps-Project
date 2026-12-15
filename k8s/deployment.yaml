@@ -30,7 +30,7 @@ spec:
         runAsUser: 1000      
       containers:
       - name: devops-task-board-container
-        image: azam92/devops-task-board:e6f693be20570d4a4c178676e1cb237d963bf4a7
+        image: azam92/devops-task-board:a2e901afecad5662e6eb04694e039d55994795e3
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
