@@ -30,7 +30,7 @@ spec:
         runAsUser: 1000      
       containers:
       - name: devops-task-board-container
-        image: azam92/devops-task-board:${GITHUB_SHA}
+        image: azam92/devops-task-board:e6f693be20570d4a4c178676e1cb237d963bf4a7
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
@@ -38,6 +38,13 @@ spec:
               - ALL
         ports:
         - containerPort: 8080
+        env:
+          - name: PORT
+            valueFrom:
+              configMapKeyRef:
+                name: devops-task-board-config
+                key: PORT
+        
         
         resources:
           requests:

@@ -3,6 +3,7 @@ kind: NetworkPolicy
 metadata:
   name: devops-task-board-network-policy
   namespace: devops-task-board
+
 spec:
   podSelector:
     matchLabels:
@@ -10,6 +11,7 @@ spec:
 
   policyTypes:
     - Ingress
+    - Egress
 
   ingress:
     - from:
@@ -22,3 +24,17 @@ spec:
       ports:
         - protocol: TCP
           port: 8080
+
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
