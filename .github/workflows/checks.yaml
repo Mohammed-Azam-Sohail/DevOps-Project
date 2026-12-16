@@ -55,12 +55,20 @@ jobs:
   # SAST (Static Application Security Testing) using Semgrep
   sast-semgrep-check:
     runs-on: ubuntu-latest
-    container:
-      image: semgrep/semgrep
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Semgrep
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install semgrep==1.189.0
 
       - name: Run Semgrep
         run: |
@@ -70,7 +78,7 @@ jobs:
   gitleaks-check:
     runs-on: ubuntu-latest
     container:
-      image: zricethezav/gitleaks:latest
+      image: ghcr.io/gitleaks/gitleaks:v8.30.1
 
     steps:
       - name: Checkout git history
