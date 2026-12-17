@@ -38,7 +38,7 @@ spec:
             - sh
             - -c
             - |
-              until pg_isready -h "$DB_HOST" -p "$DB_PORT"; do
+              until pg_isready -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME"; do
                 echo "Waiting for PostgreSQL to be ready..."
                 sleep 2
               done
@@ -62,6 +62,19 @@ spec:
                 configMapKeyRef:
                   name: devops-task-board-config
                   key: DB_PORT
+
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_DB
+
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_USER
+
 
       containers:
         - name: devops-task-board-container
