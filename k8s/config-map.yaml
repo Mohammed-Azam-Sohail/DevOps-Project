@@ -5,3 +5,5 @@ metadata:
   namespace: devops-task-board
 data:
   PORT: "8080"
+  DB_HOST: postgres-headless
+  DB_PORT: "5432"
