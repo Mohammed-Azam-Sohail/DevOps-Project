@@ -64,7 +64,7 @@ spec:
       containers:
 
         - name: devops-task-board-container
-          image: azam92/devops-task-board:e94ece1ad1069df8c2397aca64342890dc71854e
+          image: azam92/devops-task-board:5f1d28d2e0ed161a87f71750764b6ea5a2589fbe
 
           securityContext:
             allowPrivilegeEscalation: false
